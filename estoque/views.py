@@ -6,7 +6,7 @@ from functools import wraps
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import login, logout
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
@@ -22,6 +22,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import charts, services
+from .demo import entrar_como_demo
 from .forms import (
     CategoriaForm, DepositoForm, FornecedorForm, MovimentacaoForm, NovoInventarioForm, PedidoForm,
     ProdutoForm, TransferenciaForm, item_formset,
@@ -128,16 +129,7 @@ class EntrarView(LoginView):
 def demo(request):
     if not settings.DEMO_MODE:
         raise Http404
-    leitura = request.POST.get("papel") == "leitura"
-    username, papel = ("demo.leitura", Papel.LEITURA) if leitura else ("demo", Papel.OPERADOR)
-    user, criado = User.objects.get_or_create(
-        username=username, defaults={"first_name": "Visitante", "last_name": "(leitura)" if leitura else "(demo)"}
-    )
-    if criado or user.has_usable_password():
-        user.set_unusable_password()
-        user.save()
-    Perfil.objects.update_or_create(user=user, defaults={"papel": papel})
-    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+    entrar_como_demo(request, leitura=request.POST.get("papel") == "leitura")
     return redirect("dashboard")
 
 
