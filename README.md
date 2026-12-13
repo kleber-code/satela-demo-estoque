@@ -117,4 +117,4 @@ O token é exibido em **API** (menu lateral) depois do login. Respostas paginada
 
 ## Acesso direto na demonstração
 
-Com `DEMO_MODE=1`, quem abre o sistema sem sessão entra sozinho como `demo` (operador, sem `/admin/`). `/entrar/` continua disponível. Não há reset periódico dos dados: use `seed_demo --reset`.
+Com `DEMO_MODE=1`, quem abre o sistema sem sessão entra sozinho como `demo` (operador, sem `/admin/`). `/entrar/` continua disponível. Todo dia às 04:00 (America/Sao_Paulo) o processo `cron` do `Procfile` (`reset_diario --agendar`, uma réplica) apaga as sessões vencidas e recria os dados. Para rodar na hora: `python manage.py reset_diario`.

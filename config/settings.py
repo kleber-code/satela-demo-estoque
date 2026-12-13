@@ -185,6 +185,7 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 # Aplicação
 DEMO_MODE = env_bool("DEMO_MODE", True)
 DEMO_ADMIN_PASSWORD = os.environ.get("DEMO_ADMIN_PASSWORD", "")
+SESSION_COOKIE_AGE = 60 * 60 * 24 * (1 if DEMO_MODE else 14)  # demonstração: 1 dia
 DIAS_SEM_GIRO = int(os.environ.get("DIAS_SEM_GIRO", "60"))
 LOGIN_MAX_TENTATIVAS = int(os.environ.get("LOGIN_MAX_TENTATIVAS", "6"))
 LOGIN_JANELA_SEGUNDOS = int(os.environ.get("LOGIN_JANELA_SEGUNDOS", "300"))
