@@ -114,3 +114,7 @@ O token é exibido em **API** (menu lateral) depois do login. Respostas paginada
 - Sem multiempresa, lotes/validade, numeração serial, nem envio real de e-mail ou integração fiscal (o "enviar pedido" apenas muda o status).
 - Fotos são servidas pelo próprio Django (`/media/`), adequado para demonstração; em produção real use armazenamento de objetos.
 - Os cálculos de saldo são feitos por agregação no banco: ótimo para milhares de produtos, mas um ERP com milhões de movimentações pediria saldos materializados.
+
+## Acesso direto na demonstração
+
+Com `DEMO_MODE=1`, quem abre o sistema sem sessão entra sozinho como `demo` (operador, sem `/admin/`). `/entrar/` continua disponível. Não há reset periódico dos dados: use `seed_demo --reset`.

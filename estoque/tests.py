@@ -261,6 +261,17 @@ class InventarioTests(Base):
 
 
 class PermissaoTests(Base):
+    def test_visitante_entra_direto_no_sistema(self):
+        r = self.client.get("/", follow=True)
+        self.assertEqual((r.status_code, r.redirect_chain), (200, []))
+        self.assertEqual(r.context["user"].username, "demo")
+        self.assertFalse(r.context["user"].is_staff)
+        self.assertEqual(self.client.get(reverse("usuarios")).status_code, 403)
+
+    def test_tela_da_api_abre_sem_sessao(self):
+        self.assertEqual(self.client.get(reverse("api_docs")).status_code, 200)
+
+    @override_settings(DEMO_MODE=False)
     def test_anonimo_vai_para_login_mas_saude_e_livre(self):
         r = self.client.get(reverse("produto_lista"))
         self.assertEqual(r.status_code, 302)
